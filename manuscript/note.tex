@@ -1,0 +1,270 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={The nonnegative orders in Sitnik's exponential remainder problem},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Classification of globally nonnegative forward differences; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{The nonnegative orders in Sitnik's exponential remainder problem}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Extending Sitnik's first-order inequality (1993) and the second-order
+consequence of Mehrez--Sitnik's monotonicity theorem (2014), we answer
+Problem~11 in Sitnik's appendix (arXiv:1608.08784v2, p.~28): orders one
+and two are exactly the orders whose forward differences of consecutive
+exponential remainder ratios are nonnegative at every index and positive
+argument. For every higher order, negative values occur beyond any prescribed
+index. The proof combines a positive large-argument limit with vanishing
+differences at large indices. Endpoint limits also give sign changes at every
+index for all odd orders at least three; exact rational bounds give two
+positive zeros at index one for even orders four through twelve.
+\end{abstract}
+
+\section{The question}
+For integers $n\ge0$ and real $x>0$, put
+\[
+ R_n(x)=e^x-\sum_{j=0}^{n}\frac{x^j}{j!},\qquad
+ g_n(x)=\frac{R_{n-1}(x)}{R_n(x)}\quad(n\ge1).
+\]
+Every $R_n(x)$ is positive by the series for $e^x$. Write
+$\Delta g_n=g_{n+1}-g_n$ for the unit forward difference in $n$. Sitnik
+\cite[Eq.~(1) and Appendix, Problem~11, p.~28]{sitnik} conjectured
+$\Delta^k g_n(x)>0$ for all positive integers $n,k$ and $x>0$; the text
+says ``nonnegative'', but the displayed inequality is strict. A negative
+value refutes both readings. The first order is positive by Sitnik's
+inequality \cite[Theorem~8, Eq.~(42)]{sitnik}. Nonnegativity of the second
+order follows from Mehrez and Sitnik \cite[Theorem~1]{mehrez}.
+These known results supply the positive cases of the following classification.
+
+\begin{theorem}\label{thm:classification}
+For an integer $k\ge1$, the inequality
+\[
+ \Delta^k g_n(x)\ge0\qquad\text{for all integers }n\ge1\text{ and all }x>0
+\]
+holds if and only if $k\in\{1,2\}$. More precisely, for every integer
+$k\ge3$ and every integer $N\ge1$, there exist an integer $n\ge N$ and
+a real $x>0$ such that $\Delta^k g_n(x)<0$.
+\end{theorem}
+
+The higher-order conclusion comes from two limits in different variables.
+For a fixed starting index, a lower-order difference is positive when $x$
+is large. For that fixed argument, the same difference tends to zero as
+the index increases, so it must decrease at some later index. This decrease
+is the required negative difference of the next order.
+
+\section{Signs at the two ends of the positive axis}
+
+\begin{proposition}\label{thm:main}
+For fixed integers $n\ge1$ and $k\ge2$,
+\begin{align}
+ \lim_{x\downarrow0}\Delta^k g_n(x)
+   &=\frac{(-1)^k k!}{(n+2)(n+3)\cdots(n+k+2)},\label{eq:small}\\
+ \lim_{x\to\infty}\frac{e^x}{x^{n+k}}\Delta^k g_n(x)
+   &=\frac{1}{(n+k)!}.\label{eq:large}
+\end{align}
+In particular, for every odd $k\ge3$ and every $n\ge1$, the function
+$x\mapsto\Delta^k g_n(x)$ takes both signs and has a zero in $(0,\infty)$.
+\end{proposition}
+
+\begin{proof}
+Factoring out the first term of each Taylor tail gives, as $x\downarrow0$,
+\[
+ g_n(x)=\frac{n+1}{x}
+ \frac{1+x/(n+1)+O(x^2)}{1+x/(n+2)+O(x^2)}
+ =\frac{n+1}{x}+\frac{1}{n+2}+O(x).
+\]
+The $k$th difference kills the affine numerator of the pole. The finitely
+many shifted errors still sum to $O(x)$. To evaluate the remaining term,
+use $1/(n+2)=\int_0^1 t^{n+1}\,dt$: each forward difference multiplies the
+integrand by $t-1$. Integrating by parts $k$ times gives
+\[
+ \Delta^k\frac{1}{n+2}=(-1)^k\int_0^1 t^{n+1}(1-t)^k\,dt
+ =\frac{(-1)^k k!}{(n+2)\cdots(n+k+2)}.
+\]
+This proves \eqref{eq:small}. For \eqref{eq:large}, use
+$g_m(x)-1=x^m/(m!R_m(x))$ and $e^x/R_m(x)\to1$ for each fixed $m$.
+In the binomial sum defining $\Delta^k(g_n-1)$, multiplication by
+$e^x/x^{n+k}$ leaves a factor $x^{j-k}$ in the term with $m=n+j$.
+Only $j=k$ survives, with coefficient $1/(n+k)!$. The signs follow
+from the two nonzero limits, and the zero follows by continuity.
+\end{proof}
+
+\section{Vanishing at large indices and the classification}
+
+\begin{lemma}\label{lem:index}
+For fixed $x>0$ and each integer $r\ge2$,
+\[
+ \lim_{n\to\infty}\Delta^r g_n(x)=0.
+\]
+\end{lemma}
+\begin{proof}
+Factor the convergent Taylor series as
+\[
+ R_n(x)=\frac{x^{n+1}}{(n+1)!}A_n(x),\qquad
+ A_n(x)=\sum_{j=0}^\infty\frac{x^j}{(n+2)_j},
+\]
+where $(a)_0=1$ and $(a)_j=a(a+1)\cdots(a+j-1)$ for $j\ge1$.
+Since $R'_n=R_{n-1}$, logarithmic differentiation gives
+\[
+ g_n(x)=\frac{n+1}{x}+\frac{A'_n(x)}{A_n(x)}.
+\]
+The power series is entire, so differentiation term by term is valid.
+For $n+2>x$, positivity of its coefficients and $(n+2)_j\ge(n+2)^j$
+give $A_n(x)\ge1$ and
+\[
+ 0<\frac{A'_n(x)}{A_n(x)}\le A'_n(x)
+ \le\frac{1}{n+2}\sum_{j=1}^\infty j
+       \left(\frac{x}{n+2}\right)^{j-1}
+ =\frac{1}{(n+2)(1-x/(n+2))^2}\longrightarrow0.
+\]
+For $r\ge2$, the $r$th difference annihilates $(n+1)/x$.
+The remaining binomial sum has $r+1$ terms, each tending to zero,
+which proves the limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+For $k=1$, division of Sitnik's inequality
+$R_n^2>R_{n-1}R_{n+1}$ by $R_nR_{n+1}>0$ gives $\Delta g_n>0$.
+For $k=2$, put $F_n=R_nR_{n+2}/R_{n+1}^2$.
+Logarithmic differentiation gives
+\[
+ \frac{F'_n}{F_n}=g_n+g_{n+2}-2g_{n+1}=\Delta^2 g_n.
+\]
+Writing $R_m=x^{m+1}\,{}_1F_1(1;m+2;x)/(m+1)!$ shows that
+$F_n$ is $(n+2)/(n+3)$ times the quotient $h(1,n+3,1,x)$
+of Mehrez--Sitnik \cite[Theorem~1]{mehrez}. Its parameters satisfy
+$0<1<n+2$ and $n+3>1$. Their theorem makes $F_n$ nondecreasing;
+since $F_n$ is differentiable and positive, $F'_n/F_n\ge0$.
+
+Now fix $k\ge3$ and $N\ge1$, and set $r=k-1\ge2$.
+By \eqref{eq:large}, there is $x>0$ with $a_N>0$, where
+$a_n=\Delta^r g_n(x)$. Keep this argument $x$ fixed.
+Lemma~\ref{lem:index} gives $a_n\to0$, so some integer $M>N$
+satisfies $a_M<a_N$. The telescoping identity
+\[
+ a_M-a_N=\sum_{n=N}^{M-1}(a_{n+1}-a_n)
+        =\sum_{n=N}^{M-1}\Delta^k g_n(x)<0
+\]
+forces at least one summand to be negative. This proves the assertion
+for every $k\ge3$ and completes the classification.
+\end{proof}
+
+For an even order, any negative instance combines with
+Proposition~\ref{thm:main} to give a positive zero on either side of its
+argument. Thus for every even $k\ge4$ and every $N\ge1$, some $n\ge N$
+has at least two distinct positive zeros of $\Delta^k g_n$.
+
+\section{Explicit negative values}
+At $x=1$, the third difference at $n=1$ is
+\[
+ \Delta^3 g_1(1)=\frac{e-8/3}{e-65/24}-3\frac{e-5/2}{e-8/3}
+                  +3\frac{e-2}{e-5/2}-\frac{e-1}{e-2}.
+\]
+Each ratio decreases in $e$. Using $e>2.7182818283$ for the positive
+summands and $e<2.7182818286$ for the negative summands gives the upper bound
+\[
+ 5.188239-3(4.229025)+3(3.290617)-2.392211=-0.019196.
+\]
+The inequalities for $e$ follow from the Taylor bounds below with $M=24$.
+
+\begin{proposition}\label{prop:finite}
+For $n=1$ each of the even orders $4,6,8,10,12$ has a negative value,
+at $x=5,4,3,3,2$, respectively. Each of these five differences has
+at least two distinct zeros in $(0,\infty)$ at $n=1$.
+\end{proposition}
+\begin{proof}
+Put $S_M(x)=\sum_{i=0}^M x^i/i!$. For these positive arguments and $M=40$,
+successive terms after $x^{M+1}/(M+1)!$ have ratio at most $x/(M+2)<1$.
+Consequently, for all $m\le13$,
+\[
+ 0<S_M-S_m<R_m<S_M-S_m+\frac{x^{M+1}}{(M+1)!}\frac{1}{1-x/(M+2)}.
+\]
+Bound the binomial sum using $g_m-1=x^m/(m!R_m)$, substituting the
+lower denominator for positive coefficients and the upper denominator
+for negative coefficients. The resulting rational upper bounds are
+strictly below the entries in the last row:
+\[
+\begin{array}{c|rrrrr}
+k & 4 & 6 & 8 & 10 & 12\\
+x & 5 & 4 & 3 & 3 & 2\\
+\text{bound} & -10^{-3} & -10^{-5} & -10^{-5} & -10^{-5} & -10^{-6}
+\end{array}
+\]
+The accompanying Python script checks these five comparisons and the bounds
+at $x=1$ with exact fractions. By Proposition~\ref{thm:main}, each even
+difference is positive near zero and at large $x$. The intermediate
+value theorem therefore gives a zero on either side of the negative value.
+\end{proof}
+
+\section{Related questions and proof coverage}
+The monotonicity question linked from Problem~11 to Problem~1 in the
+original list is the known second-order case used above. Sitnik also
+states that question as Conjectures~1 and~2 in
+\cite[pp.~1--2]{followup}, with a notice on p.~2 crediting its 2014
+solution to Mehrez and Sitnik. The present classification addresses the
+higher differences in the integer index.
+
+The estimate in Lemma~\ref{lem:index} also computes the fixed-argument
+limit appearing in Problem~7 of the original list
+\cite[p.~23]{sitnik}: for each $x>0$,
+\[
+ \lim_{n\to\infty}\frac{xR_{n-1}(x)}{nR_n(x)}=1.
+\]
+Indeed, writing $g_n=(n+1)/x+o(1)$ gives $xg_n/n=(n+1)/n+o(1/n)$.
+The normalized remainder
+$A_n$ used in Lemma~\ref{lem:index} is the normalized
+exponential remainder studied in \cite[\S12.3.3.2]{qi}.
+
+The pinned \href{https://github.com/the-omega-institute/trureturing/blob/c1d3880e32babbe5a94fb7b3da8a028e540d1b53/D5/S3/Analytic/ExpRemainderDifferences.lean}{Lean source}
+contains \texttt{witness\_neg} for $\Delta^3g_1(1)<0$ and
+\texttt{result} for the negation of universal nonnegativity. The endpoint
+limits, large-index limits, classification and zero statements use the written proofs above; the specified
+rational comparisons constitute the finite checks. The classification and
+the assertion for every even order use the large-index argument.
+The locations and exact numbers of zeros of the higher differences remain
+to be determined.
+
+\begin{thebibliography}{9}
+\bibitem{sitnik} S. M. Sitnik, \emph{Inequalities for the exponential
+remainder of the Taylor series}, Vladivostok preprint (1993),
+\href{https://arxiv.org/abs/1608.08784v2}{arXiv:1608.08784v2} (2016).
+\bibitem{mehrez} K. Mehrez and S. M. Sitnik, \emph{Proofs of some conjectures
+on monotonicity of ratios of Kummer, Gauss and generalized hypergeometric
+functions}, \href{https://arxiv.org/abs/1410.6120v3}{arXiv:1410.6120v3}
+(2015; first version 2014).
+\bibitem{followup} S. M. Sitnik, \emph{A conjecture on monotonicity of a
+ratio of Kummer hypergeometric functions},
+\href{https://arxiv.org/abs/1207.0936v4}{arXiv:1207.0936v4} (2015).
+\bibitem{qi} F. Qi, \emph{Theory of normalized remainders in Taylor series
+expansions}, Chapter~12 in \emph{Contemporary Approaches to Approximation
+of Operators---Approximation Theory and Mathematical Methods}, pp.~349--400,
+\href{https://arxiv.org/abs/2512.15797v4}{arXiv:2512.15797v4} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

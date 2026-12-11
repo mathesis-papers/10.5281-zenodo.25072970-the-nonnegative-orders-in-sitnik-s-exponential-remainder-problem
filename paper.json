@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 257507,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "4af3765e5f3032f218e4935201c1378f87db15a86adb8bafc25b6194dd223c78",
+      "sha256": "4af3765e5f3032f218e4935201c1378f87db15a86adb8bafc25b6194dd223c78"
+    },
+    "source": {
+      "bytes": 8120,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "dc37ce79b83ad6ec7942c122921f72ff4ab207ddfc6c648bf4fe820beb261ee9",
+      "sha256": "dc37ce79b83ad6ec7942c122921f72ff4ab207ddfc6c648bf4fe820beb261ee9"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Extending Sitnik's first-order inequality (1993) and the second-order consequence of Mehrez–Sitnik's monotonicity theorem (2014), we answer Problem 11 in Sitnik's appendix (arXiv:1608.08784v2, p. 28): orders one and two are exactly the orders whose forward differences of consecutive exponential remainder ratios are nonnegative at every index and positive argument. For every higher order, negative values occur beyond any prescribed index. The proof combines a positive large-argument limit with vanishing differences at large indices. Endpoint limits also give sign changes at every index for all odd orders at least three; exact rational bounds give two positive zeros at index one for even orders four through twelve.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "c1d3880e32babbe5a94fb7b3da8a028e540d1b53",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/c1d3880e32babbe5a94fb7b3da8a028e540d1b53/D5/S3/Analytic/ExpRemainderDifferences.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 257507,
+      "sha256": "4af3765e5f3032f218e4935201c1378f87db15a86adb8bafc25b6194dd223c78",
+      "url": "/api/v1/collected-papers/sitnik-1993-exponential-remainder-differences/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-11T09:40:07.911278174Z",
+    "record": "sitnik-1993-exponential-remainder-differences",
+    "repository_name": "10.5281-zenodo.25072970-the-nonnegative-orders-in-sitnik-s-exponential-remainder-problem",
+    "source": {
+      "bytes": 8120,
+      "sha256": "dc37ce79b83ad6ec7942c122921f72ff4ab207ddfc6c648bf4fe820beb261ee9",
+      "url": "/api/v1/collected-papers/sitnik-1993-exponential-remainder-differences/files/source?version=2"
+    },
+    "title": "The nonnegative orders in Sitnik's exponential remainder problem",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-11T09:40:07.911278174Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "sitnik-1993-exponential-remainder-differences"
+  }
+}

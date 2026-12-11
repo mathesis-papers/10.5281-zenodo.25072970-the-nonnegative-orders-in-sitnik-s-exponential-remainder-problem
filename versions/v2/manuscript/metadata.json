@@ -1,0 +1,23 @@
+{
+  "id": "sitnik-1993-exponential-remainder-differences",
+  "revision": 2,
+  "problem_ids": [
+    "sitnik-1993-exponential-remainder-differences"
+  ],
+  "topic": "Classification of globally nonnegative forward differences of consecutive exponential remainder ratios",
+  "title": "The nonnegative orders in Sitnik's exponential remainder problem",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "Extending Sitnik's first-order inequality (1993) and the second-order consequence of Mehrez–Sitnik's monotonicity theorem (2014), we answer Problem 11 in Sitnik's appendix (arXiv:1608.08784v2, p. 28): orders one and two are exactly the orders whose forward differences of consecutive exponential remainder ratios are nonnegative at every index and positive argument. For every higher order, negative values occur beyond any prescribed index. The proof combines a positive large-argument limit with vanishing differences at large indices. Endpoint limits also give sign changes at every index for all odd orders at least three; exact rational bounds give two positive zeros at index one for even orders four through twelve.",
+  "summary": "Orders one and two are exactly the globally nonnegative orders. For every k≥3 and index threshold N≥1 there exist n≥N and x>0 with a negative kth difference. Every even order at least four has two positive zeros at some index beyond N. The endpoint and large-index limits are written proofs; the specified third-order witness is also proved by the linked Lean declaration; six numerical bounds use exact rational arithmetic.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/c1d3880e32babbe5a94fb7b3da8a028e540d1b53/D5/S3/Analytic/ExpRemainderDifferences.lean"
+}
