@@ -5,13 +5,15 @@
 Extending Sitnik's first-order inequality (1993) and the second-order consequence of Mehrez–Sitnik's monotonicity theorem (2014), we answer Problem 11 in Sitnik's appendix (arXiv:1608.08784v2, p. 28): orders one and two are exactly the orders whose forward differences of consecutive exponential remainder ratios are nonnegative at every index and positive argument. For every higher order, negative values occur beyond any prescribed index. The proof combines a positive large-argument limit with vanishing differences at large indices. Endpoint limits also give sign changes at every index for all odd orders at least three; exact rational bounds give two positive zeros at index one for even orders four through twelve.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25072971](https://doi.org/10.5281/zenodo.25072971)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25072970](https://doi.org/10.5281/zenodo.25072970)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [sitnik-1993-exponential-remainder-differences](https://mathesis-omega-research.apps.chrono-ai.fun/papers/sitnik-1993-exponential-remainder-differences?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). The nonnegative orders in Sitnik's exponential remainder problem. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/sitnik-1993-exponential-remainder-differences?version=2
+Haobo Ma, Wenlin Zhang (2026). The nonnegative orders in Sitnik's exponential remainder problem. Mathesis, version 2. https://doi.org/10.5281/zenodo.25072971
 
 ## Statement progress
 
